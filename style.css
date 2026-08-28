@@ -1,0 +1,394 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    background: #f7eee4;
+    color: #38251f;
+    min-height: 100vh;
+}
+
+
+/* ========================================
+   IMAGEM DE FUNDO
+======================================== */
+
+.background {
+    position: fixed;
+    inset: 0;
+
+    background-image: url("imagem.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    opacity: 0.16;
+
+    z-index: -2;
+}
+
+
+/* Camada clara sobre a imagem */
+
+body::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    background: rgba(247, 238, 228, 0.72);
+
+    z-index: -1;
+}
+
+
+/* ========================================
+   CONTAINER
+======================================== */
+
+.container {
+    width: min(1150px, 90%);
+    margin: auto;
+
+    padding: 80px 0;
+}
+
+
+/* ========================================
+   CABEÇALHO
+======================================== */
+
+header {
+    text-align: center;
+    max-width: 950px;
+    margin: auto;
+}
+
+.mini-titulo {
+    font-size: 13px;
+    font-weight: 600;
+
+    letter-spacing: 5px;
+
+    color: #a84c20;
+
+    margin-bottom: 25px;
+}
+
+
+h1 {
+    font-family: "Playfair Display", serif;
+
+    font-size: clamp(48px, 7vw, 88px);
+
+    line-height: 0.95;
+
+    color: #38251f;
+}
+
+h1 span {
+    color: #9d4822;
+}
+
+
+.linha {
+    width: 110px;
+    height: 3px;
+
+    background: #a84c20;
+
+    margin: 30px auto;
+}
+
+
+.introducao {
+    max-width: 850px;
+
+    margin: auto;
+
+    font-size: 18px;
+
+    line-height: 1.8;
+
+    color: #4c3931;
+}
+
+
+/* ========================================
+   CONTEÚDO
+======================================== */
+
+.conteudo {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 60px;
+
+    margin-top: 75px;
+
+    align-items: center;
+}
+
+
+/* ========================================
+   CARD ANCESTRALIDADE
+======================================== */
+
+.card {
+
+    background: rgba(255, 250, 245, 0.78);
+
+    border: 1px solid rgba(90, 55, 40, 0.1);
+
+    border-radius: 25px;
+
+    padding: 45px;
+
+    box-shadow: 0 15px 50px rgba(60, 35, 20, 0.08);
+
+    backdrop-filter: blur(5px);
+}
+
+
+.icone {
+    font-size: 42px;
+
+    margin-bottom: 20px;
+}
+
+
+h2 {
+    font-family: "Playfair Display", serif;
+
+    font-size: 38px;
+
+    line-height: 1.05;
+
+    color: #38251f;
+
+    margin-bottom: 25px;
+}
+
+
+.card p,
+.politica > p {
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    color: #513d34;
+
+    margin-bottom: 18px;
+}
+
+
+/* ========================================
+   AFIRMAÇÃO POLÍTICA
+======================================== */
+
+.politica {
+    padding: 15px;
+}
+
+
+.politica h2 {
+    color: #8e3f1e;
+}
+
+
+/* ========================================
+   DESTAQUES
+======================================== */
+
+.destaques {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 14px;
+
+    margin-top: 25px;
+}
+
+
+.destaque {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    background: rgba(255, 250, 245, 0.88);
+
+    border-radius: 50px;
+
+    padding: 15px 22px;
+
+    box-shadow: 0 5px 20px rgba(60, 35, 20, 0.06);
+}
+
+
+.destaque > span {
+
+    min-width: 45px;
+
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #a84c20;
+
+    color: white;
+
+    font-size: 22px;
+}
+
+
+.destaque h3 {
+
+    font-family: "Playfair Display", serif;
+
+    font-size: 17px;
+
+    margin-bottom: 3px;
+
+    color: #38251f;
+}
+
+
+.destaque p {
+
+    font-size: 13px;
+
+    line-height: 1.4;
+
+    color: #604b41;
+}
+
+
+/* ========================================
+   RODAPÉ
+======================================== */
+
+footer {
+
+    text-align: center;
+
+    margin-top: 80px;
+
+    padding: 30px 20px;
+}
+
+
+footer .linha {
+    margin: 0 auto 30px;
+}
+
+
+footer h2 {
+
+    max-width: 850px;
+
+    margin: auto;
+
+    font-size: 30px;
+
+    font-style: italic;
+}
+
+
+footer p {
+
+    max-width: 700px;
+
+    margin: 20px auto 0;
+
+    color: #9d4822;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    letter-spacing: 2px;
+
+    line-height: 1.7;
+
+    text-transform: uppercase;
+}
+
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 800px) {
+
+    .container {
+        padding: 50px 0;
+    }
+
+    .conteudo {
+        grid-template-columns: 1fr;
+
+        gap: 40px;
+
+        margin-top: 50px;
+    }
+
+    .card {
+        padding: 30px;
+    }
+
+    h2 {
+        font-size: 32px;
+    }
+
+    .introducao {
+        font-size: 16px;
+    }
+
+    .destaque {
+        border-radius: 20px;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    h1 {
+        font-size: 45px;
+    }
+
+    .mini-titulo {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .card {
+        padding: 25px;
+    }
+
+    footer h2 {
+        font-size: 24px;
+    }
+
+    footer p {
+        font-size: 11px;
+    }
+
+}
