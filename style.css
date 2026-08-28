@@ -1,108 +1,133 @@
+/* ==========================================
+   CONFIGURAÇÕES GERAIS
+========================================== */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: "DM Sans", sans-serif;
-    background: #f7eee4;
+
+    background: #f5e9dc;
+
     color: #38251f;
+
     min-height: 100vh;
+
+    overflow-x: hidden;
 }
 
 
-/* ========================================
+/* ==========================================
    IMAGEM DE FUNDO
-======================================== */
+========================================== */
 
 .background {
     position: fixed;
+
     inset: 0;
 
     background-image: url("imagem.jpg");
-    background-position: center;
-    background-repeat: no-repeat;
+
     background-size: cover;
 
-    opacity: 0.16;
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    opacity: 0.13;
+
+    z-index: -3;
+}
+
+
+/* ==========================================
+   CAMADA TRANSPARENTE
+========================================== */
+
+.overlay {
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(245, 233, 220, 0.88),
+            rgba(255, 248, 240, 0.82)
+        );
 
     z-index: -2;
 }
 
 
-/* Camada clara sobre a imagem */
-
-body::before {
-    content: "";
-
-    position: fixed;
-    inset: 0;
-
-    background: rgba(247, 238, 228, 0.72);
-
-    z-index: -1;
-}
-
-
-/* ========================================
+/* ==========================================
    CONTAINER
-======================================== */
+========================================== */
 
 .container {
     width: min(1150px, 90%);
+
     margin: auto;
 
     padding: 80px 0;
 }
 
 
-/* ========================================
+/* ==========================================
    CABEÇALHO
-======================================== */
+========================================== */
 
-header {
+.header {
     text-align: center;
+
     max-width: 950px;
+
     margin: auto;
 }
 
 .mini-titulo {
+    color: #a94e23;
+
     font-size: 13px;
-    font-weight: 600;
+
+    font-weight: 700;
 
     letter-spacing: 5px;
-
-    color: #a84c20;
 
     margin-bottom: 25px;
 }
 
-
 h1 {
     font-family: "Playfair Display", serif;
 
-    font-size: clamp(48px, 7vw, 88px);
+    font-size: clamp(50px, 8vw, 90px);
 
-    line-height: 0.95;
+    line-height: 0.98;
 
     color: #38251f;
 }
 
 h1 span {
-    color: #9d4822;
+    color: #a94e23;
 }
 
-
 .linha {
-    width: 110px;
+    width: 100px;
+
     height: 3px;
 
-    background: #a84c20;
+    background: #a94e23;
 
     margin: 30px auto;
 }
-
 
 .introducao {
     max-width: 850px;
@@ -113,47 +138,102 @@ h1 span {
 
     line-height: 1.8;
 
-    color: #4c3931;
+    color: #513c33;
 }
 
 
-/* ========================================
-   CONTEÚDO
-======================================== */
+/* ==========================================
+   IMAGENS DECORATIVAS
+========================================== */
+
+.imagens {
+    position: relative;
+
+    height: 220px;
+
+    margin-top: 45px;
+
+    margin-bottom: 20px;
+}
+
+.imagem-decorativa {
+    position: absolute;
+
+    opacity: 0.14;
+
+    transition: 0.4s ease;
+
+    pointer-events: none;
+}
+
+.imagem-decorativa:hover {
+    opacity: 0.22;
+}
+
+.imagem-decorativa img {
+    width: 100%;
+
+    height: auto;
+
+    display: block;
+}
+
+.imagem-1 {
+    width: 210px;
+
+    left: 0;
+
+    bottom: -20px;
+
+    transform: rotate(-7deg);
+}
+
+.imagem-2 {
+    width: 230px;
+
+    right: 0;
+
+    bottom: -30px;
+
+    transform: rotate(7deg);
+}
+
+
+/* ==========================================
+   CONTEÚDO PRINCIPAL
+========================================== */
 
 .conteudo {
-
     display: grid;
 
     grid-template-columns: 1fr 1fr;
 
     gap: 60px;
 
-    margin-top: 75px;
-
     align-items: center;
+
+    margin-top: 30px;
 }
 
 
-/* ========================================
-   CARD ANCESTRALIDADE
-======================================== */
+/* ==========================================
+   CARD
+========================================== */
 
 .card {
+    background: rgba(255, 250, 245, 0.80);
 
-    background: rgba(255, 250, 245, 0.78);
+    border: 1px solid rgba(100, 55, 35, 0.12);
 
-    border: 1px solid rgba(90, 55, 40, 0.1);
-
-    border-radius: 25px;
+    border-radius: 28px;
 
     padding: 45px;
 
-    box-shadow: 0 15px 50px rgba(60, 35, 20, 0.08);
+    box-shadow:
+        0 20px 60px rgba(60, 35, 20, 0.09);
 
-    backdrop-filter: blur(5px);
+    backdrop-filter: blur(8px);
 }
-
 
 .icone {
     font-size: 42px;
@@ -161,53 +241,48 @@ h1 span {
     margin-bottom: 20px;
 }
 
-
 h2 {
     font-family: "Playfair Display", serif;
 
     font-size: 38px;
 
-    line-height: 1.05;
+    line-height: 1.08;
 
     color: #38251f;
 
     margin-bottom: 25px;
 }
 
-
 .card p,
 .politica > p {
-
     font-size: 16px;
 
     line-height: 1.8;
 
-    color: #513d34;
+    color: #513c33;
 
     margin-bottom: 18px;
 }
 
 
-/* ========================================
-   AFIRMAÇÃO POLÍTICA
-======================================== */
-
-.politica {
-    padding: 15px;
-}
-
+/* ==========================================
+   POLÍTICA
+========================================== */
 
 .politica h2 {
-    color: #8e3f1e;
+    color: #8f401e;
+}
+
+.politica strong {
+    color: #8f401e;
 }
 
 
-/* ========================================
+/* ==========================================
    DESTAQUES
-======================================== */
+========================================== */
 
 .destaques {
-
     display: flex;
 
     flex-direction: column;
@@ -217,109 +292,252 @@ h2 {
     margin-top: 25px;
 }
 
-
 .destaque {
-
     display: flex;
 
     align-items: center;
 
-    gap: 18px;
+    gap: 17px;
 
-    background: rgba(255, 250, 245, 0.88);
+    padding: 15px 20px;
 
-    border-radius: 50px;
+    border-radius: 25px;
 
-    padding: 15px 22px;
+    background: rgba(255, 250, 245, 0.9);
 
-    box-shadow: 0 5px 20px rgba(60, 35, 20, 0.06);
+    box-shadow:
+        0 8px 25px rgba(60, 35, 20, 0.06);
 }
 
-
 .destaque > span {
-
-    min-width: 45px;
+    flex-shrink: 0;
 
     width: 45px;
+
     height: 45px;
 
     display: flex;
 
     align-items: center;
+
     justify-content: center;
 
     border-radius: 50%;
 
-    background: #a84c20;
+    background: #a94e23;
 
     color: white;
 
-    font-size: 22px;
+    font-size: 21px;
 }
 
-
 .destaque h3 {
-
     font-family: "Playfair Display", serif;
 
     font-size: 17px;
 
-    margin-bottom: 3px;
-
     color: #38251f;
+
+    margin-bottom: 3px;
 }
 
-
 .destaque p {
-
     font-size: 13px;
 
-    line-height: 1.4;
+    line-height: 1.45;
 
     color: #604b41;
 }
 
 
-/* ========================================
-   RODAPÉ
-======================================== */
+/* ==========================================
+   SEÇÃO MÃE E FILHA
+========================================== */
 
-footer {
+.familia {
+    display: grid;
 
-    text-align: center;
+    grid-template-columns: 0.9fr 1.1fr;
 
-    margin-top: 80px;
+    align-items: center;
 
-    padding: 30px 20px;
+    gap: 55px;
+
+    margin-top: 100px;
+
+    padding: 40px;
+
+    background: rgba(255, 250, 245, 0.78);
+
+    border-radius: 30px;
+
+    box-shadow:
+        0 20px 60px rgba(60, 35, 20, 0.08);
+
+    overflow: hidden;
 }
 
+.familia-imagem {
+    display: flex;
 
-footer .linha {
-    margin: 0 auto 30px;
+    align-items: center;
+
+    justify-content: center;
 }
 
+.familia-imagem img {
+    width: 100%;
 
-footer h2 {
+    max-width: 420px;
 
-    max-width: 850px;
+    display: block;
 
-    margin: auto;
+    opacity: 0.86;
 
-    font-size: 30px;
+    mix-blend-mode: multiply;
+
+    border-radius: 20px;
+}
+
+.pequeno-titulo {
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 4px;
+
+    color: #a94e23;
+
+    margin-bottom: 15px;
+}
+
+.familia-texto h2 {
+    font-size: 45px;
+
+    margin-bottom: 20px;
+}
+
+.familia-texto h2 span {
+    color: #a94e23;
 
     font-style: italic;
 }
 
+.familia-texto > p:not(.pequeno-titulo) {
+    color: #513c33;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    margin-bottom: 18px;
+}
+
+.frase {
+    margin-top: 25px;
+
+    padding: 20px;
+
+    border-left: 4px solid #a94e23;
+
+    background: rgba(169, 78, 35, 0.08);
+
+    border-radius: 0 15px 15px 0;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: 17px;
+
+    font-style: italic;
+
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   VÍDEO
+========================================== */
+
+.video-section {
+    text-align: center;
+
+    margin-top: 100px;
+}
+
+.video-section h2 {
+    font-size: 50px;
+
+    color: #38251f;
+
+    margin-bottom: 0;
+}
+
+.video-container {
+    width: 100%;
+
+    max-width: 850px;
+
+    aspect-ratio: 16 / 9;
+
+    margin: 35px auto 0;
+
+    overflow: hidden;
+
+    border-radius: 25px;
+
+    border: 3px solid rgba(169, 78, 35, 0.5);
+
+    box-shadow:
+        0 25px 60px rgba(60, 35, 20, 0.18);
+
+    background: #24150f;
+}
+
+.video-container iframe {
+    width: 100%;
+
+    height: 100%;
+
+    border: none;
+
+    display: block;
+}
+
+
+/* ==========================================
+   RODAPÉ
+========================================== */
+
+footer {
+    text-align: center;
+
+    margin-top: 100px;
+
+    padding: 30px 20px;
+}
+
+footer .linha {
+    margin-bottom: 30px;
+}
+
+footer h2 {
+    max-width: 850px;
+
+    margin: auto;
+
+    font-size: 31px;
+
+    font-style: italic;
+}
 
 footer p {
+    max-width: 750px;
 
-    max-width: 700px;
+    margin: 20px auto;
 
-    margin: 20px auto 0;
+    color: #a94e23;
 
-    color: #9d4822;
-
-    font-size: 14px;
+    font-size: 13px;
 
     font-weight: 600;
 
@@ -330,14 +548,44 @@ footer p {
     text-transform: uppercase;
 }
 
+footer strong {
+    display: block;
 
-/* ========================================
-   RESPONSIVIDADE
-======================================== */
+    margin-top: 30px;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: 25px;
+
+    color: #38251f;
+}
+
+
+/* ==========================================
+   ANIMAÇÕES
+========================================== */
+
+.card,
+.familia,
+.video-container {
+    transition: transform 0.35s ease;
+}
+
+.card:hover,
+.familia:hover {
+    transform: translateY(-5px);
+}
+
+
+/* ==========================================
+   CELULAR
+========================================== */
 
 @media (max-width: 800px) {
 
     .container {
+        width: 92%;
+
         padding: 50px 0;
     }
 
@@ -345,42 +593,96 @@ footer p {
         grid-template-columns: 1fr;
 
         gap: 40px;
-
-        margin-top: 50px;
     }
 
-    .card {
-        padding: 30px;
+    .familia {
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+
+        padding: 25px;
+
+        margin-top: 70px;
     }
 
-    h2 {
-        font-size: 32px;
+    .familia-imagem img {
+        max-width: 350px;
     }
 
-    .introducao {
-        font-size: 16px;
+    .imagens {
+        height: 170px;
     }
 
-    .destaque {
-        border-radius: 20px;
+    .imagem-1 {
+        width: 150px;
     }
 
+    .imagem-2 {
+        width: 170px;
+    }
+
+    .video-section {
+        margin-top: 70px;
+    }
+
+    .video-section h2 {
+        font-size: 38px;
+    }
 }
 
 
+/* ==========================================
+   CELULARES PEQUENOS
+========================================== */
+
 @media (max-width: 500px) {
 
-    h1 {
-        font-size: 45px;
-    }
-
     .mini-titulo {
-        font-size: 10px;
+        font-size: 9px;
+
         letter-spacing: 3px;
     }
 
+    h1 {
+        font-size: 47px;
+    }
+
+    .introducao {
+        font-size: 15px;
+
+        line-height: 1.7;
+    }
+
     .card {
-        padding: 25px;
+        padding: 28px 23px;
+    }
+
+    h2 {
+        font-size: 31px;
+    }
+
+    .destaque {
+        align-items: flex-start;
+
+        border-radius: 18px;
+    }
+
+    .destaque > span {
+        width: 40px;
+
+        height: 40px;
+    }
+
+    .familia {
+        padding: 20px;
+    }
+
+    .familia-texto h2 {
+        font-size: 36px;
+    }
+
+    .video-section h2 {
+        font-size: 32px;
     }
 
     footer h2 {
@@ -388,7 +690,8 @@ footer p {
     }
 
     footer p {
-        font-size: 11px;
-    }
+        font-size: 10px;
 
+        letter-spacing: 1.5px;
+    }
 }
